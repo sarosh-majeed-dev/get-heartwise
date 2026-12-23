@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Get HeartWise for Android</title>
+<meta name="description" content="Check your heart risk in about two minutes, see what raises it, and get a simple plan. Free for Android.">
+<meta name="theme-color" content="#0E1013">
+<meta property="og:title" content="Get HeartWise for Android">
+<meta property="og:description" content="Check your heart risk in about two minutes, see what raises it, and get a simple plan.">
+<meta property="og:image" content="https://sarosh-majeed-dev.github.io/get-heartwise/img/og.png">
+<link rel="icon" href="img/icon.png">
+<style>
+@font-face { font-family: Inter; src: url(inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { --bg:#0E1013; --surf:#17191E; --line:#2A2D34; --text:#F4F5F7; --soft:#A7ADB8; --red:#EF5A5F; --btn:#C93A42; color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { font: 400 17px/1.6 Inter, system-ui, sans-serif; background: var(--bg); color: var(--soft); overflow-x: hidden; }
+.wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+h1, h2, h3 { color: var(--text); text-wrap: balance; letter-spacing: -.02em; }
+h1 { font-size: clamp(2.5rem, 7vw, 4.4rem); line-height: 1.05; font-weight: 700; }
+h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.15; font-weight: 650; }
+h3 { font-size: 1.06rem; font-weight: 600; letter-spacing: 0; }
+a { color: var(--text); }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+header { display: flex; align-items: center; gap: 12px; padding: 22px 0; color: var(--text); font-weight: 650; font-size: 1.05rem; }
+header img { width: 36px; height: 36px; border-radius: 10px; }
+.hero { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 32px; padding: 28px 0 88px; }
+.hero p.lead { font-size: 1.16rem; margin: 22px 0 32px; max-width: 34ch; }
+.heart { width: min(400px, 100%); justify-self: center; display: block; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 58px; padding: 0 28px; border-radius: 16px; background: var(--btn); color: #fff; font-weight: 650; font-size: 1.08rem; text-decoration: none; transition: background .2s, transform .15s; }
+.btn:hover { background: #B52F38; } .btn:active { transform: scale(.98); }
+.btn svg { width: 22px; height: 22px; }
+svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.meta { font-size: .92rem; margin-top: 14px; }
+.notice { display: none; margin-top: 18px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surf); color: var(--text); font-size: .96rem; max-width: 44ch; }
+.ios .notice { display: block; }
+section { padding: 80px 0; border-top: 1px solid var(--line); }
+.tour { display: grid; grid-template-columns: 1fr 340px; gap: 72px; align-items: center; }
+.tour h2 { margin-bottom: 26px; }
+.tabs { display: grid; gap: 6px; }
+.tab { font: inherit; text-align: left; color: var(--soft); background: none; border: 1px solid transparent; border-radius: 16px; padding: 14px 18px; cursor: pointer; transition: background .2s, border-color .2s; }
+.tab b { display: block; color: var(--text); font-weight: 600; }
+.tab span { display: block; font-size: .95rem; }
+.tab:hover { background: var(--surf); }
+.tab[aria-selected=true] { background: var(--surf); border-color: var(--red); }
+.phone { width: 100%; max-width: 320px; margin-inline: auto; aspect-ratio: 1080/2400; border-radius: 40px; border: 8px solid #23262D; background: #000; overflow: hidden; position: relative; }
+.phone img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: translateY(14px); transition: opacity .35s, transform .45s cubic-bezier(.2,.8,.2,1); }
+.phone img.on { opacity: 1; transform: none; }
+.sample { text-align: center; font-size: .86rem; margin-top: 14px; }
+.steps { list-style: none; padding: 0; margin: 38px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; counter-reset: s; }
+.steps li { counter-increment: s; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--red); color: #1B0708; font-weight: 700; margin-bottom: 16px; }
+.steps p, .know p { font-size: .97rem; margin-top: 6px; }
+.why { margin-top: 34px; max-width: 68ch; }
+.know { display: grid; grid-template-columns: repeat(2, 1fr); gap: 34px 56px; margin-top: 34px; }
+.last { display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+.last p { margin: 14px 0 26px; max-width: 42ch; }
+.qr { text-align: center; font-size: .9rem; flex: none; }
+.qr img { width: 176px; height: 176px; border-radius: 16px; display: block; margin-bottom: 10px; }
+footer { border-top: 1px solid var(--line); padding: 32px 0 48px; font-size: .9rem; }
+footer p + p { margin-top: 8px; }
+@media (max-width: 820px) {
+  .hero { grid-template-columns: 1fr; text-align: center; padding: 0 0 60px; gap: 8px; }
+  .hero picture { order: -1; } .heart { width: min(210px, 56vw); height: auto; margin-inline: auto; }
+  .hero p.lead { margin-inline: auto; } .notice { margin-inline: auto; }
+  .hero .btn { width: 100%; }
+  section { padding: 60px 0; }
+  .tour { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .tour h2 { margin-bottom: 18px; }
+  .tabs { display: flex; overflow-x: auto; gap: 8px; margin-inline: -20px; padding: 4px 20px; scrollbar-width: none; }
+  .tab { flex: none; padding: 11px 18px; border-color: var(--line); border-radius: 14px; }
+  .tab span { display: none; }
+  .phone { max-width: 280px; }
+  .steps { grid-template-columns: 1fr; gap: 24px; }
+  .steps li { display: grid; grid-template-columns: 56px 1fr; } .steps li::before { grid-row: span 2; }
+  .know { grid-template-columns: 1fr; gap: 26px; }
+  .last .btn { width: 100%; } .last > div:first-child { width: 100%; } .qr { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="img/icon.png" alt="">HeartWise</header>
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Know your heart in two minutes.</h1>
+        <p class="lead">Answer a few simple questions. See your heart risk, what raises it, and what to do next.</p>
+        <a class="btn" href="HeartWise.apk" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download for Android</a>
+        <p class="meta">Free. 58 MB. Needs Android 7 or newer.</p>
+        <p class="notice" role="status">You are on an iPhone or iPad. HeartWise works on Android only for now, but you can look around the app below.</p>
+      </div>
+      <picture><source srcset="img/heart.png" media="(prefers-reduced-motion: reduce)"><img class="heart" src="img/heart.webp" width="400" height="400" alt="A beating heart, the HeartWise symbol"></picture>
+    </div>
+
+    <section>
+      <div class="tour">
+        <div>
+          <h2 id="tour">Look inside the app</h2>
+          <div class="tabs" role="tablist" aria-labelledby="tour">
+            <button class="tab" role="tab" data-s="score" aria-selected="true"><b>Risk score</b><span>Your estimated risk and the habits behind it.</span></button>
+            <button class="tab" role="tab" data-s="plan" aria-selected="false" tabindex="-1"><b>Personal plan</b><span>Small steps you can tick off, from 2 weeks to long term.</span></button>
+            <button class="tab" role="tab" data-s="coach" aria-selected="false" tabindex="-1"><b>AI Coach</b><span>Ask about your result and get a plain answer.</span></button>
+            <button class="tab" role="tab" data-s="whatif" aria-selected="false" tabindex="-1"><b>What If</b><span>Move a slider and see how a change affects your score.</span></button>
+            <button class="tab" role="tab" data-s="home" aria-selected="false" tabindex="-1"><b>Home</b><span>Your latest score, plan and trend in one place.</span></button>
+          </div>
+        </div>
+        <div>
+          <div class="phone" role="tabpanel" aria-live="polite">
+            <img class="on" id="s-score" src="img/score.webp" alt="Risk score screen showing 80.9 percent and the key factors">
+            <img id="s-plan" src="img/plan.webp" loading="lazy" alt="Personal plan screen with top priorities and steps">
+            <img id="s-coach" src="img/coach.webp" loading="lazy" alt="AI Coach screen with a question and an answer">
+            <img id="s-whatif" src="img/whatif.webp" loading="lazy" alt="What If screen with sliders for weight and food">
+            <img id="s-home" src="img/home.webp" loading="lazy" alt="Home screen with score, plan and trend chart">
+          </div>
+          <p class="sample">Screens show sample data.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>How to install</h2>
+      <ol class="steps">
+        <li><h3>Download</h3><p>Tap the download button on your Android phone.</p></li>
+        <li><h3>Open the file</h3><p>Tap HeartWise.apk in your notifications or Downloads.</p></li>
+        <li><h3>Allow it</h3><p>If your phone asks, allow installs from your browser, then tap Install.</p></li>
+        <li><h3>Check your heart</h3><p>Open HeartWise and answer six short steps.</p></li>
+      </ol>
+      <p class="why">Your phone may show a safety message because HeartWise is not on Google Play yet. After installing, you can turn the permission for your browser off again.</p>
+    </section>
+
+    <section>
+      <h2>Good to know</h2>
+      <div class="know">
+        <div><h3>Your score stays on your phone</h3><p>It is worked out on your own device, even without internet. No account is needed.</p></div>
+        <div><h3>You decide about AI</h3><p>The plan and the Coach need internet. They send your answers to an AI service only if you allow it.</p></div>
+        <div><h3>Delete at any time</h3><p>One button in Settings removes all your data from your phone.</p></div>
+        <div><h3>Not medical advice</h3><p>HeartWise gives an estimate for learning, not a diagnosis. Always speak to a doctor about your health. In an emergency, call 1122.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="last">
+        <div><h2>Small steps today.<br>A stronger heart tomorrow.</h2><p>HeartWise is free to download and use.</p>
+        <a class="btn" href="HeartWise.apk" download>Download for Android</a></div>
+        <div class="qr"><img src="img/qr.svg" alt="QR code that opens this page on a phone">Scan with your phone</div>
+      </div>
+    </section>
+  </main>
+  <footer><p>HeartWise version 1.0. A student project from Fatima Jinnah Women University.</p></footer>
+</div>
+<script>
+if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) document.body.classList.add("ios");
+const tabs = [...document.querySelectorAll(".tab")];
+function pick(t, focus) {
+  tabs.forEach(x => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1;
+    document.getElementById("s-" + x.dataset.s).classList.toggle("on", on); });
+  if (focus) t.focus();
+  const row = t.parentElement;
+  if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: t.offsetLeft - row.offsetLeft - 60, behavior: "smooth" });
+}
+tabs.forEach((t, i) => {
+  t.addEventListener("click", () => pick(t));
+  t.addEventListener("keydown", e => {
+    const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
+  });
+});
+</script>
+</body>
+</html>
